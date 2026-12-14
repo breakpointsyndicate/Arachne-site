@@ -1,0 +1,262 @@
+:root {
+  color-scheme: light dark;
+  --guide-bg: #ffffff;
+  --guide-fg: #1d1d1f;
+  --guide-secondary: #6e6e73;
+  --guide-link: #0066cc;
+  --guide-code-bg: rgba(0, 0, 0, 0.05);
+  --guide-border: rgba(0, 0, 0, 0.1);
+  --guide-key-bg: #f5f5f7;
+  --guide-key-border: rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --guide-bg: #1e1e1e;
+    --guide-fg: #f5f5f7;
+    --guide-secondary: #98989d;
+    --guide-link: #4a9eff;
+    --guide-code-bg: rgba(255, 255, 255, 0.08);
+    --guide-border: rgba(255, 255, 255, 0.12);
+    --guide-key-bg: #3a3a3c;
+    --guide-key-border: rgba(255, 255, 255, 0.3);
+  }
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--guide-bg);
+  color: var(--guide-fg);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 20px 24px 32px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 24px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 16px 0 6px;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+a {
+  color: var(--guide-link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code, pre {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  background: var(--guide-code-bg);
+  border-radius: 4px;
+}
+
+code {
+  padding: 2px 4px;
+  font-size: 12px;
+}
+
+pre {
+  padding: 12px;
+  overflow-x: auto;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+}
+
+ul, ol {
+  padding-left: 22px;
+  margin: 0 0 12px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--guide-border);
+  margin: 20px 0;
+}
+
+.guide-header {
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--guide-border);
+  padding-bottom: 12px;
+}
+
+.guide-subtitle {
+  color: var(--guide-secondary);
+  font-size: 13px;
+  margin: 0;
+}
+
+.guide-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  object-fit: contain;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* The icons are the app's own template-rendered (solid black) symbols; inverting
+     preserves their alpha channel while flipping them to white for dark mode. */
+  .guide-icon,
+  .toolbar-icon {
+    filter: invert(1);
+  }
+}
+
+/* Toolbar button symbols shown inline next to the name of the button, so the
+   button is easy to find in the app. */
+.toolbar-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  vertical-align: -3px;
+  margin-right: 1px;
+}
+
+.guide-back {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--guide-secondary);
+}
+
+.guide-toc {
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  background: var(--guide-code-bg);
+  border-radius: 8px;
+}
+
+.guide-toc h2 {
+  margin-top: 0;
+}
+
+.guide-toc-group {
+  margin: 0 0 14px;
+}
+
+.guide-toc-group:last-child {
+  margin-bottom: 0;
+}
+
+.guide-toc-group h3 {
+  margin: 0 0 4px;
+  color: var(--guide-secondary);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.guide-toc-group ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.guide-toc-group li {
+  margin: 2px 0;
+}
+
+.guide-toc-group a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  color: var(--guide-fg);
+}
+
+.guide-toc-group a:hover {
+  color: var(--guide-link);
+}
+
+.guide-toc-group .guide-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.guide-footer-nav {
+  display: flex;
+  align-items: center;
+  margin-top: 28px;
+  padding-top: 12px;
+  border-top: 1px solid var(--guide-border);
+  font-size: 12px;
+}
+
+.guide-footer-nav .next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.keycap-bg {
+  fill: var(--guide-key-bg);
+  stroke: var(--guide-key-border);
+  stroke-width: 1;
+}
+
+.keycap-fg {
+  fill: var(--guide-fg);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+}
+
+.shortcut-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  /* A long description must not squeeze the keycaps */
+  flex-shrink: 0;
+}
+
+.shortcut-keys .keycap-icon {
+  flex-shrink: 0;
+}
+
+.shortcut-desc {
+  color: var(--guide-fg);
+}
+
+.key-combo {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  vertical-align: -5px;
+}
